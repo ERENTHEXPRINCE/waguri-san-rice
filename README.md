@@ -5,11 +5,11 @@ Arch Linux + Hyprland, black and purple (#3a025b).
 ![Desktop](screenshots/desktop.png)
 
 ## What's included
-- Waybar (vertical, left side)
-- Kitty (0.75 opacity)
+- Waybar
+- Kitty
 - Hyprland + hyprpaper
 - VSCodium theme settings
-- Rofi search
+- Rofi
 
 ## Install
 sudo pacman -S git stow
