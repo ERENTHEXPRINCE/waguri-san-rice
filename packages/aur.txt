@@ -1,0 +1,8 @@
+better-control-git
+coretime
+mpvpaper
+opera-gx
+spotify
+vscodium-bin
+yay
+yay-debug
