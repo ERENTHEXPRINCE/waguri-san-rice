@@ -13,9 +13,16 @@ Arch Linux + Hyprland, black and purple (#3a025b).
 
 ## Install
 sudo pacman -S git stow
-git clone https://github.com/YOURUSERNAME/dotfiles ~/dotfiles
+
+git clone 
+
+https://github.com/ERENTHEXPRINCE/dotfiles ~/dotfiles
+
 cd ~/dotfiles
+
 stow waguri kitty hypr hyprpaper vscodium bash
+
 sudo pacman -S --needed - < packages/pacman.txt
+
 yay -S --needed - < packages/aur.txt
 
