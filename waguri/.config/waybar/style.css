@@ -1,0 +1,106 @@
+/* ~/.config/waybar/style.css */
+/* Palette: bg #000000 | purple #3a025b | secondary #100a14 | hover #24102e | text #ffffff | muted #a89bb5 */
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
+  font-size: 18px;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+window#waybar {
+  background-color: transparent;
+  color: #ffffff;
+  border: none;
+
+}
+
+tooltip {
+  background-color: #000000;
+  border: 1px solid #3a025b;
+  border-radius: 10px;
+}
+tooltip label {
+  color: #ffffff;
+  font-size: 13px;
+  padding: 2px 4px;
+}
+
+/* ── Section containers (top group, workspaces, bottom group) ── */
+#top,
+#workspaces,
+#apps {
+  background-color: #100a14;
+  border: 1px solid #3a025b;
+  border-radius: 14px;
+  margin: 4px 6px;
+  padding: 6px 0;
+}
+
+/* ── Individual modules ── */
+#custom-search,
+#clock,
+#custom-control,
+#custom-discord,
+#custom-spotify,
+#custom-vscodium,
+#custom-operagx,
+#custom-gemini {
+  color: #3a025b;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  margin: 2px 5px;
+  padding: 8px 0;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+#clock {
+  color: #ffffff;
+  font-size: 13px;
+  padding: 6px 0;
+}
+
+#custom-search:hover,
+#clock:hover,
+#custom-control:hover,
+#custom-discord:hover,
+#custom-spotify:hover,
+#custom-vscodium:hover,
+#custom-operagx:hover,
+#custom-gemini:hover {
+  background-color: #24102e;
+  border-color: #3a025b;
+}
+
+/* ── Workspaces ── */
+#workspaces button {
+  color: #a89bb5;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  margin: 3px 5px;
+  padding: 6px 0;
+  font-size: 15px;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+#workspaces button:hover {
+  background-color: #24102e;
+  border-color: #3a025b;
+  color: #ffffff;
+}
+
+#workspaces button.active {
+  background-color: #3a025b;
+  color: #ffffff;
+}
+
+#workspaces button.urgent {
+  background-color: #24102e;
+  border-color: #3a025b;
+  color: #ffffff;
+}

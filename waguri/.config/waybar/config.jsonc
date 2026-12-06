@@ -1,0 +1,131 @@
+// ~/.config/waybar/config.jsonc
+// Vertical Waybar on the left edge (Hyprland). Top / middle / bottom sections.
+{
+  "layer": "top",
+  "position": "left",
+  "width": 60,
+  "exclusive": true,
+  "passthrough": false,
+  "gtk-layer-shell": true,
+  "fixed-center": true,
+  "margin": "6 0 6 6",
+  "spacing": 10,
+  "reload_style_on_change": true,
+
+  // On a vertical bar: "left" = TOP, "center" = MIDDLE, "right" = BOTTOM
+  "modules-left": ["group/top"],
+  "modules-center": ["hyprland/workspaces"],
+  "modules-right": ["group/apps"],
+
+  // ───────────── TOP: search, clock/calendar, BetterControl ─────────────
+  "group/top": {
+    "orientation": "vertical",
+    "modules": ["custom/search", "clock", "custom/control"]
+  },
+
+  "custom/search": {
+    "format": "{}",
+    "return-type": "json",
+    "interval": "once",
+    "exec": "~/.config/waybar/scripts/tip.sh '\uf002' 'Search the web'",
+    "on-click": "~/.config/waybar/scripts/search.sh",
+    "tooltip": true
+  },
+
+  "clock": {
+    "format": "<span color='#ffffff' size='large'>{:%I:%M}</span>\n<span color='#3a025b' size='small'>{:%p}</span>\n<span color='#a89bb5' size='small'>{:%d %b}</span>",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "on-click": "~/.config/waybar/scripts/calendar.sh",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#ffffff'><b>{}</b></span>",
+        "days": "<span color='#a89bb5'>{}</span>",
+        "weekdays": "<span color='#3a025b'><b>{}</b></span>",
+        "today": "<span color='#ffffff'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+  },
+
+  "custom/control": {
+    "format": "{}",
+    "return-type": "json",
+    "interval": "once",
+    "exec": "~/.config/waybar/scripts/tip.sh '\uf303' 'BetterControl'",
+    "on-click": "~/.config/waybar/scripts/control.sh",
+    "tooltip": true
+  },
+
+  // ───────────── MIDDLE: workspaces ─────────────
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "all-outputs": true,
+    "active-only": false,
+    "show-special": false,
+    "sort-by-number": true,
+    "persistent-workspaces": { "*": 5 },
+    "on-click": "activate",
+    "on-scroll-up": "hyprctl dispatch workspace e-1",
+    "on-scroll-down": "hyprctl dispatch workspace e+1"
+  },
+
+  // ───────────── BOTTOM: app launchers ─────────────
+  "group/apps": {
+    "orientation": "vertical",
+    "modules": [
+      "custom/discord",
+      "custom/spotify",
+      "custom/vscodium",
+      "custom/operagx",
+      "custom/gemini"
+    ]
+  },
+
+  "custom/discord": {
+    "format": "{}",
+    "return-type": "json",
+    "interval": "once",
+    "exec": "~/.config/waybar/scripts/tip.sh '\uf392' 'Discord'",
+    "on-click": "~/.config/waybar/scripts/launch.sh discord",
+    "tooltip": true
+  },
+  "custom/spotify": {
+    "format": "{}",
+    "return-type": "json",
+    "interval": "once",
+    "exec": "~/.config/waybar/scripts/tip.sh '\uf1bc' 'Spotify'",
+    "on-click": "~/.config/waybar/scripts/launch.sh spotify",
+    "tooltip": true
+  },
+  "custom/vscodium": {
+    "format": "{}",
+    "return-type": "json",
+    "interval": "once",
+    "exec": "~/.config/waybar/scripts/tip.sh '\uf121' 'VSCodium'",
+    "on-click": "~/.config/waybar/scripts/launch.sh vscodium",
+    "tooltip": true
+  },
+  "custom/operagx": {
+    "format": "{}",
+    "return-type": "json",
+    "interval": "once",
+    "exec": "~/.config/waybar/scripts/tip.sh '\uf26a' 'Opera GX'",
+    "on-click": "~/.config/waybar/scripts/launch.sh operagx",
+    "tooltip": true
+  },
+  "custom/gemini": {
+    "format": "{}",
+    "return-type": "json",
+    "interval": "once",
+    "exec": "~/.config/waybar/scripts/tip.sh '\u2726' 'Gemini'",
+    "on-click": "~/.config/waybar/scripts/launch.sh gemini",
+    "tooltip": true
+  }
+}
